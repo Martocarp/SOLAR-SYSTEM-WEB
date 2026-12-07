@@ -512,6 +512,14 @@ body::before {
   margin: 0;
 }
 
+#detail-class,
+#time-label,
+#detail-facts dt,
+.detail-info summary {
+  font: 0.625rem/1.75 var(--pixel-font);
+  overflow-wrap: anywhere;
+}
+
 #detail-description {
   margin: 12px 0;
   max-inline-size: 68ch;
@@ -527,10 +535,6 @@ body::before {
 #detail-facts > div {
   min-inline-size: 0;
   padding: 5px 12px;
-}
-
-#detail-facts dt {
-  font-size: 0.8125rem;
 }
 
 #detail-facts dd {
