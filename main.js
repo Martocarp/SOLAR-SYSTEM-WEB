@@ -1,6 +1,137 @@
+const overview = document.querySelector('.overview');
 const bodyList = document.querySelector('.bodies');
 const bodyTemplate = document.querySelector('#body-template');
 const mapError = document.querySelector('.map-error');
+const detail = document.querySelector('.detail');
+const detailName = document.querySelector('#detail-name');
+const detailSprite = document.querySelector('#detail-sprite');
+const spriteError = document.querySelector('#sprite-error');
+const facts = document.querySelector('#detail-facts');
+const references = document.querySelector('#detail-references');
+const sources = document.querySelector('#detail-sources');
+
+const bodyIds = ['sun', 'mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
+const solarDayIds = new Set(['mercury', 'venus', 'earth', 'mars', 'pluto']);
+const factFields = [
+  ['diameterKm', 'Diámetro', 'km'],
+  ['distanceFromSunKm', 'Distancia al Sol', 'km'],
+  ['gravityMs2', 'Gravedad', 'm/s²'],
+  ['rotationHours', 'Período de rotación sideral', 'h'],
+  ['solarDayHours', 'Día solar', 'h'],
+  ['orbitalPeriodDays', 'Período orbital', 'días terrestres'],
+  ['temperatureC', 'Temperatura de referencia', '°C'],
+  ['ageYears', 'Edad estimada', 'años'],
+  ['coreTemperatureC', 'Temperatura del núcleo', '°C'],
+];
+const numberFormat = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 5 });
+const bodiesById = new Map();
+let selectedButton;
+let selectedBody;
+let curiosityIndex = 0;
+
+const isText = (value) => typeof value === 'string' && value.trim().length > 0;
+
+function isValidBody(body) {
+  if (!body || Object.keys(body).length !== 16 || !bodyIds.includes(body.id)) return false;
+  return ['name', 'classification', 'description', 'notes'].every((key) => isText(body[key]))
+    && factFields.every(([key]) => body[key] === null || Number.isFinite(body[key]))
+    && Number.isFinite(body[solarDayIds.has(body.id) ? 'solarDayHours' : 'rotationHours'])
+    && Array.isArray(body.curiosities) && body.curiosities.length === 3 && body.curiosities.every(isText)
+    && Array.isArray(body.sources) && body.sources.length > 0
+    && body.sources.every((source) => typeof source === 'string'
+      && /^https:\/\/(?:[a-z0-9-]+\.)*nasa\.gov\//i.test(source));
+}
+
+function spritePath(id) {
+  return `./assets/planets/${id}.png`;
+}
+
+function formatDuration(hours) {
+  if (hours >= 24) {
+    const days = hours / 24;
+    const rounded = Math.round(days * 100) / 100;
+    const unit = rounded === 1 ? 'día terrestre' : 'días terrestres';
+    return `${days === rounded ? '' : '≈ '}${numberFormat.format(rounded)} ${unit}`;
+  }
+
+  const minutes = Math.round(hours * 60);
+  const wholeHours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+  const parts = [];
+  if (wholeHours) parts.push(`${wholeHours} h`);
+  if (remainingMinutes || !wholeHours) parts.push(`${remainingMinutes} min`);
+  return `${hours * 60 === minutes ? '' : '≈ '}${parts.join(' ')}`;
+}
+
+function renderCuriosity() {
+  document.querySelector('#curiosity-text').textContent = selectedBody.curiosities[curiosityIndex];
+  document.querySelector('#curiosity-position').textContent =
+    `${curiosityIndex + 1}/${selectedBody.curiosities.length}`;
+}
+
+function showDetail(body, button) {
+  selectedButton = button;
+  selectedBody = body;
+  curiosityIndex = 0;
+
+  detailName.textContent = body.name;
+  document.querySelector('#detail-class').textContent = body.classification;
+  document.querySelector('#detail-description').textContent = body.description;
+  document.querySelector('#detail-notes').textContent = body.notes;
+  references.open = false;
+
+  detailSprite.hidden = false;
+  spriteError.hidden = true;
+  detailSprite.src = spritePath(body.id);
+
+  const solarDay = solarDayIds.has(body.id);
+  const timeLabel = body.id === 'sun' ? 'Rotación ecuatorial' :
+    solarDay ? 'Duración del día' : 'Período de rotación';
+  const duration = formatDuration(solarDay ? body.solarDayHours : body.rotationHours);
+  document.querySelector('#time-label').textContent = timeLabel;
+  document.querySelector('#time-value').textContent =
+    body.id === 'sun' ? `${duration} (aprox.)` : duration;
+
+  facts.replaceChildren();
+  for (const [key, label, unit] of factFields) {
+    if (body[key] === null) continue;
+    const row = document.createElement('div');
+    const term = document.createElement('dt');
+    const value = document.createElement('dd');
+    term.textContent = body.id === 'sun' && key === 'rotationHours' ? 'Rotación ecuatorial de referencia' : label;
+    value.textContent = `${numberFormat.format(body[key])} ${unit}`;
+    row.append(term, value);
+    facts.append(row);
+  }
+
+  sources.replaceChildren();
+  for (const source of body.sources) {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = source;
+    link.textContent = source;
+    item.append(link);
+    sources.append(item);
+  }
+
+  renderCuriosity();
+  overview.hidden = true;
+  detail.hidden = false;
+  detailName.focus();
+  window.scrollTo(0, 0);
+}
+
+detailSprite.addEventListener('error', () => {
+  detailSprite.hidden = true;
+  spriteError.hidden = false;
+});
+
+bodyList.addEventListener('click', (event) => {
+  const button = event.target.closest('.celestial-body');
+  if (!button) return;
+  const { body: id } = button.closest('.body-position').dataset;
+  showDetail(bodiesById.get(id), button);
+});
 
 bodyList.addEventListener('focusin', (event) => {
   if (event.target.matches(':focus-visible')) {
@@ -8,34 +139,78 @@ bodyList.addEventListener('focusin', (event) => {
   }
 });
 
+document.querySelector('#back').addEventListener('click', () => {
+  detail.hidden = true;
+  overview.hidden = false;
+  selectedButton.focus();
+});
+
+document.querySelector('#next-curiosity').addEventListener('click', () => {
+  curiosityIndex = (curiosityIndex + 1) % selectedBody.curiosities.length;
+  renderCuriosity();
+});
+
+function showMapError(message) {
+  mapError.textContent = message;
+  mapError.hidden = false;
+}
+
 async function renderSolarSystem() {
+  let response;
   try {
-    const response = await fetch('./data/planets.json');
-
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-
-    const bodies = await response.json();
-    const items = document.createDocumentFragment();
-
-    for (const { id, name } of bodies) {
-      const item = bodyTemplate.content.cloneNode(true);
-      const button = item.querySelector('button');
-
-      item.firstElementChild.dataset.body = id;
-      button.setAttribute('aria-label', name);
-      item.querySelector('img').src = `./assets/planets/${id}.png`;
-      item.querySelector('.body-name').textContent = name;
-      items.append(item);
-    }
-
-    bodyList.append(items);
-  } catch (error) {
-    console.error('Error al cargar el mapa del sistema solar:', error);
-    mapError.textContent = 'No se pudo cargar el mapa. Abrí PSBits desde un servidor HTTP local y recargá la página.';
-    mapError.hidden = false;
+    response = await fetch('./data/planets.json');
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  } catch {
+    showMapError('No se pudieron cargar los datos. Abrí PSBits desde un servidor HTTP local y recargá la página.');
+    return;
   }
+
+  let records;
+  try {
+    records = await response.json();
+  } catch {
+    showMapError('El archivo de datos contiene JSON inválido. Revisá data/planets.json y recargá la página.');
+    return;
+  }
+  if (!Array.isArray(records)) {
+    showMapError('El archivo de datos debe contener una lista de cuerpos.');
+    return;
+  }
+
+  const ids = records.map((record) => record?.id);
+  for (const record of records) {
+    if (isValidBody(record) && ids.indexOf(record.id) === ids.lastIndexOf(record.id)) {
+      bodiesById.set(record.id, record);
+    }
+  }
+  if (records.length !== bodyIds.length || bodiesById.size !== bodyIds.length) {
+    showMapError('Hay datos incompletos, duplicados o inválidos. Se muestran los cuerpos con una ficha válida.');
+  }
+
+  const items = document.createDocumentFragment();
+  for (const id of bodyIds) {
+    const body = bodiesById.get(id);
+    if (!body) continue;
+
+    const item = bodyTemplate.content.cloneNode(true);
+    const button = item.querySelector('button');
+    const image = item.querySelector('img');
+    const placeholder = item.querySelector('.sprite-placeholder');
+
+    item.firstElementChild.dataset.body = id;
+    button.setAttribute('aria-label', body.name);
+    item.querySelector('.body-name').textContent = body.name;
+    image.addEventListener('error', () => {
+      image.hidden = true;
+      placeholder.hidden = false;
+      button.title = `Sprite no disponible: ${body.name}`;
+      button.classList.add('missing-sprite');
+    });
+    image.src = spritePath(id);
+    items.append(item);
+  }
+
+  bodyList.append(items);
 }
 
 renderSolarSystem();

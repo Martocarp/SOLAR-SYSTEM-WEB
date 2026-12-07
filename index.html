@@ -15,9 +15,7 @@
       </div>
     </header>
 
-    <main class="overview">
-      <h1>Sistema solar</h1>
-
+    <main class="overview" aria-label="Sistema solar">
       <div class="map-scroll" aria-describedby="map-help">
         <div class="map">
           <svg
@@ -46,16 +44,52 @@
       <p id="map-help">
         <span class="scroll-help">Deslizá el mapa para recorrerlo.</span>
         <span class="identify-help"
-          >Pasá el cursor o usá Tab para identificar cada cuerpo.</span
+          >Elegí un cuerpo para ver su ficha.</span
         >
       </p>
       <noscript>Activá JavaScript para ver el mapa del sistema solar.</noscript>
+    </main>
+
+    <main class="detail" aria-labelledby="detail-name" hidden>
+      <div class="detail-visual">
+        <button class="pixel-button" id="back" type="button">
+          <span class="back-arrow" aria-hidden="true"></span> Volver
+        </button>
+        <img id="detail-sprite" alt="" width="1254" height="1254" />
+        <p id="sprite-error" role="status" hidden>Sprite no disponible.</p>
+        <div class="detail-time">
+          <p id="time-label"></p>
+          <p id="time-value"></p>
+        </div>
+      </div>
+      <article class="detail-info">
+        <header>
+          <h1 id="detail-name" tabindex="-1"></h1>
+          <p id="detail-class"></p>
+        </header>
+        <p id="detail-description"></p>
+        <dl id="detail-facts"></dl>
+        <section class="curiosities" aria-labelledby="curiosities-title">
+          <h2 id="curiosities-title">¿Sabías que...?</h2>
+          <div aria-live="polite" aria-atomic="true">
+            <p id="curiosity-text"></p>
+            <span id="curiosity-position"></span>
+          </div>
+          <button class="pixel-button" id="next-curiosity" type="button">Siguiente</button>
+        </section>
+        <details id="detail-references">
+          <summary>Notas y fuentes de NASA</summary>
+          <p id="detail-notes"></p>
+          <ul id="detail-sources"></ul>
+        </details>
+      </article>
     </main>
 
     <template id="body-template">
       <li class="body-position">
         <button class="celestial-body" type="button">
           <img alt="" width="1254" height="1254" />
+          <span class="sprite-placeholder" aria-hidden="true" hidden>?</span>
           <svg
             class="body-ring"
             viewBox="0 0 100 100"
