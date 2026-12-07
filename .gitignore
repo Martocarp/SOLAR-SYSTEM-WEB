@@ -9,3 +9,6 @@ Desktop.ini
 node_modules/
 dist/
 *.log
+
+# Internal project context
+/PROJECT_CONTEXT.md

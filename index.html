@@ -3,7 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PSBits</title>
+    <title>PSBits | Explorador interactivo del sistema solar</title>
+    <meta name="description" content="Explorá el sistema solar en pixel art. Descubrí los planetas, el Sol y Plutón mediante una experiencia interactiva con datos astronómicos, animaciones y curiosidades." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PSBits" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content="PSBits | Explorador interactivo del sistema solar" />
+    <meta property="og:description" content="Explorá el sistema solar en pixel art. Descubrí los planetas, el Sol y Plutón mediante una experiencia interactiva con datos astronómicos, animaciones y curiosidades." />
+    <!-- Use absolute social image URLs and add canonical and og:url after the production URL is confirmed. -->
+    <meta property="og:image" content="assets/social-preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mapa de PSBits con el Sol, los ocho planetas y Plutón en pixel art." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PSBits | Explorador interactivo del sistema solar" />
+    <meta name="twitter:description" content="Explorá el sistema solar en pixel art. Descubrí los planetas, el Sol y Plutón mediante una experiencia interactiva con datos astronómicos, animaciones y curiosidades." />
+    <meta name="twitter:image" content="assets/social-preview.png" />
+    <meta name="twitter:image:alt" content="Mapa de PSBits con el Sol, los ocho planetas y Plutón en pixel art." />
     <link rel="icon" href="assets/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48" />
     <script src="main.js" defer></script>
     <link rel="stylesheet" href="style.css" />
@@ -20,7 +37,8 @@
       </div>
     </header>
 
-    <main class="overview" aria-label="Sistema solar">
+    <main class="overview" aria-labelledby="overview-title">
+      <h1 class="visually-hidden" id="overview-title">Explorador interactivo del sistema solar</h1>
       <div class="map-scroll" role="region" aria-label="Mapa de exploración" aria-describedby="map-help">
         <div class="map">
           <ol class="bodies" aria-label="Cuerpos del sistema solar"></ol>
@@ -41,9 +59,7 @@
 
       <p id="map-help">
         <span class="scroll-help">Deslizá el mapa para recorrerlo.</span>
-        <span class="identify-help"
-          >Elegí un cuerpo para ver su ficha.</span
-        >
+        Explorá el Sol, los ocho planetas y Plutón en pixel art. Elegí un cuerpo para ver su ficha.
       </p>
       <noscript>Activá JavaScript para ver el mapa del sistema solar.</noscript>
     </main>
