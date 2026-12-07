@@ -1,6 +1,8 @@
 const overview = document.querySelector('.overview');
 const bodyList = document.querySelector('.bodies');
 const bodyTemplate = document.querySelector('#body-template');
+const orbits = document.querySelector('.orbits');
+const orbitTemplate = document.querySelector('#orbit-template');
 const mapError = document.querySelector('.map-error');
 const detail = document.querySelector('.detail');
 const detailName = document.querySelector('#detail-name');
@@ -88,6 +90,7 @@ function populateDetail(body) {
   references.open = false;
 
   detailSprite.hidden = false;
+  detailSprite.alt = `Ilustración pixel art de ${body.name}`;
   spriteError.hidden = true;
   detailSprite.src = spritePath(body.id);
 
@@ -136,10 +139,15 @@ function animateSprite(source, from, to) {
   });
   document.body.append(sprite);
 
-  return sprite.animate([
+  const animation = sprite.animate([
     { transform: 'translate(0, 0) scale(1)' },
     { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width})` },
   ], { duration: zoomDuration, easing: 'steps(6, end)', fill: 'forwards' });
+  // Settle into the new layout if the viewport changes during a zoom.
+  const finish = () => animation.finish();
+  window.addEventListener('resize', finish, { once: true });
+  animation.finished.then(() => window.removeEventListener('resize', finish));
+  return animation;
 }
 
 function fade(element, from, to, duration) {
@@ -158,7 +166,7 @@ function finishDetail() {
 async function showDetail(body, button) {
   view = 'entering';
   selectedButton = button;
-  savedScroll = { map: mapScroll.scrollLeft, page: window.scrollY };
+  savedScroll = { map: mapScroll.scrollLeft, page: window.scrollY, width: mapScroll.clientWidth };
   savedFloatTime = undefined;
   populateDetail(body);
   const source = button.querySelector('img');
@@ -183,7 +191,8 @@ async function showDetail(body, button) {
   window.scrollTo(0, savedScroll.page);
   overview.inert = true;
 
-  art.classList.add('is-zooming');
+  button.classList.add('is-selecting');
+  source.classList.add('is-zooming');
   const zoom = animateSprite(source, from, to);
   const mapFade = fade(overview, 1, 0, zoomDuration);
   await zoom.finished;
@@ -191,13 +200,17 @@ async function showDetail(body, button) {
   overview.inert = false;
   zoom.effect.target.remove();
   mapFade.cancel();
-  art.classList.remove('is-zooming');
+  button.classList.remove('is-selecting');
+  source.classList.remove('is-zooming');
 }
 
 function restoreOverview() {
   detail.hidden = true;
   overview.hidden = false;
   mapScroll.scrollLeft = savedScroll.map;
+  if (mapScroll.clientWidth !== savedScroll.width) {
+    selectedButton.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
   window.scrollTo(0, savedScroll.page);
 }
 
@@ -217,10 +230,12 @@ async function returnToOverview() {
     restoreOverview();
     const flotation = art.getAnimations()[0];
     if (flotation && savedFloatTime != null) flotation.currentTime = savedFloatTime;
+    const returnWidth = mapScroll.clientWidth;
     const zoom = animateSprite(target, from, target.getBoundingClientRect());
     const mapFade = fade(overview, 0, 1, zoomDuration);
     controlsFade.forEach((animation) => animation.cancel());
     await zoom.finished;
+    if (mapScroll.clientWidth !== returnWidth) restoreOverview();
     zoom.effect.target.remove();
     mapFade.cancel();
     art.classList.remove('is-zooming');
@@ -230,8 +245,8 @@ async function returnToOverview() {
 
   art.classList.remove('is-paused');
   overview.inert = false;
-  view = 'overview';
   selectedButton.focus({ preventScroll: true });
+  view = 'overview';
 }
 
 detailSprite.addEventListener('error', () => {
@@ -247,7 +262,7 @@ bodyList.addEventListener('click', (event) => {
 });
 
 bodyList.addEventListener('focusin', (event) => {
-  if (event.target.matches(':focus-visible')) {
+  if (view === 'overview' && event.target.matches(':focus-visible')) {
     event.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 });
@@ -298,6 +313,7 @@ async function renderSolarSystem() {
   }
 
   const items = document.createDocumentFragment();
+  const curves = document.createDocumentFragment();
   for (const id of bodyIds) {
     const body = bodiesById.get(id);
     if (!body) continue;
@@ -309,6 +325,11 @@ async function renderSolarSystem() {
     const placeholder = item.querySelector('.sprite-placeholder');
 
     item.firstElementChild.dataset.body = id;
+    if (id !== 'sun') {
+      const curve = orbitTemplate.content.firstElementChild.cloneNode(true);
+      curve.dataset.body = id;
+      curves.append(curve);
+    }
     const index = bodyIds.indexOf(id);
     art.style.setProperty('--float-period', `${7 + (index * 7 % 6) * 0.8}s`);
     art.style.setProperty('--float-delay', `${-index * 0.73}s`);
@@ -326,6 +347,7 @@ async function renderSolarSystem() {
   }
 
   bodyList.append(items);
+  orbits.append(curves);
 }
 
 renderSolarSystem();

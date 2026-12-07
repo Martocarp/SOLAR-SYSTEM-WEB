@@ -14,7 +14,7 @@
   --accent: #ffdf45;
   --hud-panel: rgb(23 21 36 / 78%);
   --hud-border: rgb(119 113 143 / 72%);
-  --pixel-font: "Press Start 2P", monospace;
+  --pixel-font: "Press Start 2P", system-ui, sans-serif;
   --gutter: clamp(16px, 4vw, 64px);
   --stepped-corners: polygon(
     8px 0,
@@ -146,7 +146,9 @@ body::before {
 .map-scroll {
   flex: 1;
   display: flex;
+  min-inline-size: 0;
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
   scrollbar-color: var(--border) transparent;
 }
 
@@ -167,11 +169,22 @@ body::before {
 }
 
 .orbits {
+  z-index: -1;
+  overflow: hidden;
   pointer-events: none;
   fill: none;
   stroke: var(--muted);
   stroke-width: 1;
   opacity: 0.26;
+}
+
+.orbit {
+  position: absolute;
+  inset-inline-start: var(--x);
+  inset-block-start: var(--y);
+  inline-size: clamp(80px, 9%, 180px);
+  block-size: 200%;
+  transform: translate(-50%, -50%);
 }
 
 .bodies {
@@ -251,6 +264,7 @@ body::before {
   padding: 0;
   border: 0;
   scroll-margin-inline: 40px;
+  touch-action: manipulation;
   background: transparent;
   color: var(--text);
   cursor: pointer;
@@ -346,8 +360,22 @@ body::before {
   outline: none;
 }
 
-.celestial-body:is(:hover, :focus-visible) :is(.body-ring, .body-name) {
+.celestial-body:is(:focus-visible, :active, .is-selecting) :is(.body-ring, .body-name) {
   opacity: 1;
+}
+
+@media (hover: hover) {
+  .celestial-body:hover :is(.body-ring, .body-name) {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .body-name {
+    padding: 6px 8px;
+    font-size: 0.5625rem;
+    opacity: 1;
+  }
 }
 
 @media (forced-colors: active) {
@@ -376,9 +404,15 @@ body::before {
   background: var(--panel);
 }
 
-@media (max-width: 1080px) {
+@media (width < 1080px) {
   .scroll-help {
     display: inline;
+  }
+}
+
+@media (max-height: 500px) {
+  .map {
+    min-block-size: 290px;
   }
 }
 
@@ -432,6 +466,7 @@ body::before {
 }
 
 .detail-time {
+  max-inline-size: 100%;
   padding: 9px 16px;
   text-align: center;
 }
@@ -444,6 +479,7 @@ body::before {
   margin-block-start: 5px;
   color: var(--accent);
   font: clamp(0.65rem, 1.35vw, 0.95rem)/1.7 var(--pixel-font);
+  overflow-wrap: anywhere;
 }
 
 .detail-info {
@@ -476,6 +512,14 @@ body::before {
   margin: 0;
 }
 
+#detail-class,
+#time-label,
+#detail-facts dt,
+.detail-info summary {
+  font: 0.625rem/1.75 var(--pixel-font);
+  overflow-wrap: anywhere;
+}
+
 #detail-description {
   margin: 12px 0;
   max-inline-size: 68ch;
@@ -493,15 +537,15 @@ body::before {
   padding: 5px 12px;
 }
 
-#detail-facts dt,
-#curiosity-position {
-  font-size: 0.8125rem;
-}
-
 #detail-facts dd {
   margin: 0;
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  font: clamp(0.625rem, 1vw, 0.75rem)/1.75 var(--pixel-font);
+  overflow-wrap: anywhere;
+}
+
+#curiosity-position {
+  font: 0.625rem/1.7 var(--pixel-font);
 }
 
 .curiosities {
@@ -526,8 +570,10 @@ body::before {
 }
 
 .pixel-button {
-  min-block-size: 36px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
   padding: 8px 12px;
+  touch-action: manipulation;
   color: var(--text);
   font: 0.625rem/1.5 var(--pixel-font);
   cursor: pointer;
@@ -548,7 +594,14 @@ body::before {
 }
 
 .detail-info summary {
+  min-block-size: 44px;
+  align-content: center;
   cursor: pointer;
+}
+
+.detail-info :is(summary, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 #detail-sources {
@@ -565,17 +618,21 @@ body::before {
   opacity: 1;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 720px), (max-height: 500px) and (pointer: coarse) {
   .detail {
     grid-template-columns: minmax(0, 1fr);
   }
 
   #detail-sprite {
-    inline-size: min(100%, 240px);
+    inline-size: min(100%, clamp(160px, 38svh, 256px));
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 380px) {
+  #detail-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .curiosities {
     grid-template-columns: minmax(0, 1fr);
     justify-items: start;
