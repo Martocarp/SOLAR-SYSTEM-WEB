@@ -1,6 +1,8 @@
 const overview = document.querySelector('.overview');
 const bodyList = document.querySelector('.bodies');
 const bodyTemplate = document.querySelector('#body-template');
+const orbits = document.querySelector('.orbits');
+const orbitTemplate = document.querySelector('#orbit-template');
 const mapError = document.querySelector('.map-error');
 const detail = document.querySelector('.detail');
 const detailName = document.querySelector('#detail-name');
@@ -311,6 +313,7 @@ async function renderSolarSystem() {
   }
 
   const items = document.createDocumentFragment();
+  const curves = document.createDocumentFragment();
   for (const id of bodyIds) {
     const body = bodiesById.get(id);
     if (!body) continue;
@@ -322,6 +325,11 @@ async function renderSolarSystem() {
     const placeholder = item.querySelector('.sprite-placeholder');
 
     item.firstElementChild.dataset.body = id;
+    if (id !== 'sun') {
+      const curve = orbitTemplate.content.firstElementChild.cloneNode(true);
+      curve.dataset.body = id;
+      curves.append(curve);
+    }
     const index = bodyIds.indexOf(id);
     art.style.setProperty('--float-period', `${7 + (index * 7 % 6) * 0.8}s`);
     art.style.setProperty('--float-delay', `${-index * 0.73}s`);
@@ -339,6 +347,7 @@ async function renderSolarSystem() {
   }
 
   bodyList.append(items);
+  orbits.append(curves);
 }
 
 renderSolarSystem();

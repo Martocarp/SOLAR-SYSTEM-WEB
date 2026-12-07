@@ -169,11 +169,22 @@ body::before {
 }
 
 .orbits {
+  z-index: -1;
+  overflow: hidden;
   pointer-events: none;
   fill: none;
   stroke: var(--muted);
   stroke-width: 1;
   opacity: 0.26;
+}
+
+.orbit {
+  position: absolute;
+  inset-inline-start: var(--x);
+  inset-block-start: var(--y);
+  inline-size: clamp(80px, 9%, 180px);
+  block-size: 200%;
+  transform: translate(-50%, -50%);
 }
 
 .bodies {

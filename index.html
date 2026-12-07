@@ -23,25 +23,18 @@
     <main class="overview" aria-label="Sistema solar">
       <div class="map-scroll" role="region" aria-label="Mapa de exploración" aria-describedby="map-help">
         <div class="map">
-          <svg
-            class="orbits"
-            viewBox="0 0 1200 500"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <defs>
-              <path
-                id="pixel-ring"
-                d="M32 2H68V8H80V16H88V26H94V38H98V62H94V74H88V84H80V92H68V98H32V92H20V84H12V74H6V62H2V38H6V26H12V16H20V8H32Z"
-                vector-effect="non-scaling-stroke"
-              />
-            </defs>
-            <path
-              d="M190 0Q332 175 234 500 M283 0Q426 210 343 500 M390 0Q513 225 443 500 M494 0Q613 235 545 500 M611 0Q708 225 650 500 M727 0Q813 225 749 500 M839 0Q900 220 860 500 M944 0Q1003 220 964 500 M1051 0Q1091 230 1073 500"
-              vector-effect="non-scaling-stroke"
-            />
-          </svg>
           <ol class="bodies" aria-label="Cuerpos del sistema solar"></ol>
+          <div class="orbits" aria-hidden="true">
+            <svg width="0" height="0">
+              <defs>
+                <path
+                  id="pixel-ring"
+                  d="M32 2H68V8H80V16H88V26H94V38H98V62H94V74H88V84H80V92H68V98H32V92H20V84H12V74H6V62H2V38H6V26H12V16H20V8H32Z"
+                  vector-effect="non-scaling-stroke"
+                />
+              </defs>
+            </svg>
+          </div>
           <p class="map-error" hidden role="alert"></p>
         </div>
       </div>
@@ -89,6 +82,12 @@
         </details>
       </article>
     </main>
+
+    <template id="orbit-template">
+      <svg class="orbit" viewBox="0 0 100 200" preserveAspectRatio="none">
+        <path d="M5 0 Q82 100 31 200" vector-effect="non-scaling-stroke" />
+      </svg>
+    </template>
 
     <template id="body-template">
       <li class="body-position">
