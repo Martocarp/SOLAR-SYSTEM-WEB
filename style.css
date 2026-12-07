@@ -15,12 +15,26 @@
   --pixel-font: "Press Start 2P", monospace;
   --gutter: clamp(16px, 4vw, 64px);
   --stepped-corners: polygon(
-    8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px,
-    calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px),
-    calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px),
-    calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%,
-    8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px),
-    0 calc(100% - 8px), 0 8px, 4px 8px, 4px 4px, 8px 4px
+    8px 0,
+    calc(100% - 8px) 0,
+    calc(100% - 8px) 4px,
+    calc(100% - 4px) 4px,
+    calc(100% - 4px) 8px,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 8px) calc(100% - 4px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    8px calc(100% - 4px),
+    4px calc(100% - 4px),
+    4px calc(100% - 8px),
+    0 calc(100% - 8px),
+    0 8px,
+    4px 8px,
+    4px 4px,
+    8px 4px
   );
   color: var(--text);
   font-family: system-ui, sans-serif;
@@ -124,16 +138,56 @@ h1 {
   z-index: 1;
 }
 
-[data-body="sun"]     { --x: 10%; --y: 50%; --size: clamp(160px, 15vw, 250px); }
-[data-body="mercury"] { --x: 21%; --y: 35%; --size: clamp(32px, 3.4vw, 52px); }
-[data-body="venus"]   { --x: 29%; --y: 64%; --size: clamp(54px, 5.1vw, 84px); }
-[data-body="earth"]   { --x: 37%; --y: 30%; --size: clamp(60px, 5.7vw, 94px); }
-[data-body="mars"]    { --x: 46%; --y: 68%; --size: clamp(42px, 4.2vw, 66px); }
-[data-body="jupiter"] { --x: 55%; --y: 38%; --size: clamp(112px, 10vw, 174px); }
-[data-body="saturn"]  { --x: 64%; --y: 66%; --size: clamp(120px, 12vw, 188px); }
-[data-body="uranus"]  { --x: 73%; --y: 31%; --size: clamp(70px, 6.4vw, 104px); }
-[data-body="neptune"] { --x: 82%; --y: 64%; --size: clamp(68px, 6.2vw, 100px); }
-[data-body="pluto"]   { --x: 90%; --y: 36%; --size: clamp(27px, 2.6vw, 42px); }
+[data-body="sun"] {
+  --x: 10%;
+  --y: 50%;
+  --size: clamp(160px, 15vw, 250px);
+}
+[data-body="mercury"] {
+  --x: 21%;
+  --y: 35%;
+  --size: clamp(32px, 3.4vw, 52px);
+}
+[data-body="venus"] {
+  --x: 29%;
+  --y: 64%;
+  --size: clamp(54px, 5.1vw, 84px);
+}
+[data-body="earth"] {
+  --x: 37%;
+  --y: 30%;
+  --size: clamp(60px, 5.7vw, 94px);
+}
+[data-body="mars"] {
+  --x: 46%;
+  --y: 68%;
+  --size: clamp(42px, 4.2vw, 66px);
+}
+[data-body="jupiter"] {
+  --x: 55%;
+  --y: 38%;
+  --size: clamp(112px, 10vw, 174px);
+}
+[data-body="saturn"] {
+  --x: 64%;
+  --y: 66%;
+  --size: clamp(120px, 12vw, 188px);
+}
+[data-body="uranus"] {
+  --x: 73%;
+  --y: 31%;
+  --size: clamp(70px, 6.4vw, 104px);
+}
+[data-body="neptune"] {
+  --x: 82%;
+  --y: 64%;
+  --size: clamp(68px, 6.2vw, 100px);
+}
+[data-body="pluto"] {
+  --x: 90%;
+  --y: 36%;
+  --size: clamp(27px, 2.6vw, 42px);
+}
 
 .celestial-body {
   position: relative;
