@@ -1,0 +1,277 @@
+[
+  {
+    "id": "sun",
+    "name": "Sol",
+    "classification": "Estrella",
+    "diameterKm": 1391400,
+    "distanceFromSunKm": null,
+    "gravityMs2": 274,
+    "rotationHours": 600,
+    "solarDayHours": null,
+    "orbitalPeriodDays": null,
+    "temperatureC": 5500,
+    "ageYears": 4600000000,
+    "coreTemperatureC": 15000000,
+    "description": "El Sol es la estrella central del sistema solar. Su energía proviene de la fusión nuclear del hidrógeno en su núcleo. Su gravedad mantiene a los planetas en órbita.",
+    "curiosities": [
+      "Su volumen equivale aproximadamente al de 1,3 millones de Tierras.",
+      "Su corona puede alcanzar temperaturas mucho mayores que las de su superficie visible.",
+      "Su actividad magnética y la cantidad de manchas solares aumentan y disminuyen en ciclos de aproximadamente 11 años."
+    ],
+    "notes": "Rotación diferencial: cerca de 25 días terrestres en el ecuador y 36 en los polos. La temperatura y la gravedad corresponden a la fotosfera; la temperatura del núcleo y la edad son estimaciones. El período orbital alrededor del Sol y el día solar no aplican.",
+    "sources": [
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+      "https://science.nasa.gov/sun/facts/",
+      "https://science.nasa.gov/universe/stars/types/"
+    ]
+  },
+  {
+    "id": "mercury",
+    "name": "Mercurio",
+    "classification": "Planeta rocoso",
+    "diameterKm": 4879.4,
+    "distanceFromSunKm": 57909000,
+    "gravityMs2": 3.7,
+    "rotationHours": 1407.6,
+    "solarDayHours": 4222.6,
+    "orbitalPeriodDays": 87.969,
+    "temperatureC": 167,
+    "ageYears": null,
+    "coreTemperatureC": null,
+    "description": "Mercurio es el planeta más cercano al Sol y el más pequeño de los ocho planetas. Su superficie rocosa está cubierta de cráteres y posee una exosfera muy tenue.",
+    "curiosities": [
+      "Entre dos mediodías solares consecutivos transcurren aproximadamente 176 días terrestres.",
+      "En los cráteres polares que permanecen en sombra existe hielo de agua.",
+      "Las temperaturas superficiales pueden superar los 400 °C de día y descender por debajo de −170 °C de noche."
+    ],
+    "notes": "El día solar medio (de mediodía a mediodía) equivale a unos 176 días terrestres, frente a unos 58,6 de rotación sideral. La temperatura media de referencia no refleja los extremos diurnos y nocturnos.",
+    "sources": [
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+      "https://science.nasa.gov/mercury/facts/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+      "https://science.nasa.gov/mission/messenger/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html"
+    ]
+  },
+  {
+    "id": "venus",
+    "name": "Venus",
+    "classification": "Planeta rocoso",
+    "diameterKm": 12103.6,
+    "distanceFromSunKm": 108210000,
+    "gravityMs2": 8.87,
+    "rotationHours": 5832.6,
+    "solarDayHours": 2802,
+    "orbitalPeriodDays": 224.701,
+    "temperatureC": 464,
+    "ageYears": null,
+    "coreTemperatureC": null,
+    "description": "Venus tiene un tamaño parecido al de la Tierra, pero su atmósfera densa, rica en dióxido de carbono, retiene una enorme cantidad de calor. Es el planeta más caliente del sistema solar.",
+    "curiosities": [
+      "El Sol saldría por el oeste y se pondría por el este debido a su rotación retrógrada.",
+      "Una vuelta sobre su eje dura más que una órbita completa alrededor del Sol.",
+      "La presión atmosférica en su superficie es unas 90 veces la presión terrestre al nivel del mar."
+    ],
+    "notes": "Rotación retrógrada: se expresa su duración positiva. El día solar medio dura 116,75 días terrestres, mientras que la rotación sideral dura unos 243. La temperatura corresponde a la superficie.",
+    "sources": [
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+      "https://science.nasa.gov/venus/venus-facts/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html"
+    ]
+  },
+  {
+    "id": "earth",
+    "name": "Tierra",
+    "classification": "Planeta rocoso",
+    "diameterKm": 12742,
+    "distanceFromSunKm": 149598000,
+    "gravityMs2": 9.82,
+    "rotationHours": 23.9345,
+    "solarDayHours": 24,
+    "orbitalPeriodDays": 365.256,
+    "temperatureC": 15,
+    "ageYears": null,
+    "coreTemperatureC": null,
+    "description": "Nuestro hogar es un planeta rocoso con extensos océanos de agua líquida y una atmósfera rica en nitrógeno y oxígeno. Es el único mundo donde se ha confirmado la existencia de vida.",
+    "curiosities": [
+      "Aproximadamente el 71 % de su superficie está cubierta por océanos.",
+      "El nitrógeno constituye aproximadamente el 78 % del aire seco de su atmósfera.",
+      "Su campo magnético ayuda a proteger el planeta de las partículas cargadas del viento solar."
+    ],
+    "notes": "La rotación sideral se mide respecto de las estrellas; el día solar medio es de 24 horas. La temperatura y la gravedad son valores medios de referencia.",
+    "sources": [
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "https://science.nasa.gov/earth/facts/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html"
+    ]
+  },
+  {
+    "id": "mars",
+    "name": "Marte",
+    "classification": "Planeta rocoso",
+    "diameterKm": 6779,
+    "distanceFromSunKm": 227956000,
+    "gravityMs2": 3.73,
+    "rotationHours": 24.6229,
+    "solarDayHours": 24.6597,
+    "orbitalPeriodDays": 686.98,
+    "temperatureC": -65,
+    "ageYears": null,
+    "coreTemperatureC": null,
+    "description": "Marte es un mundo frío y desértico con una atmósfera tenue. Los óxidos de hierro presentes en su superficie le dan su característico color rojizo. Conserva huellas de antiguos ríos y lagos.",
+    "curiosities": [
+      "El monte Olimpo es el volcán más grande del sistema solar.",
+      "Valles Marineris es un gigantesco sistema de cañones de aproximadamente 4.000 kilómetros de extensión.",
+      "En sus polos hay hielo de agua y depósitos de dióxido de carbono congelado."
+    ],
+    "notes": "El día solar medio marciano, llamado sol, dura aproximadamente 24 h 39 min 35 s. La temperatura superficial es un valor medio de referencia.",
+    "sources": [
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+      "https://science.nasa.gov/mars/facts/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+      "https://science.nasa.gov/earth/frozen-ice-on-earth-and-well-beyond/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html"
+    ]
+  },
+  {
+    "id": "jupiter",
+    "name": "Júpiter",
+    "classification": "Gigante gaseoso",
+    "diameterKm": 139822,
+    "distanceFromSunKm": 778479000,
+    "gravityMs2": 25.92,
+    "rotationHours": 9.925,
+    "solarDayHours": null,
+    "orbitalPeriodDays": 4332.589,
+    "temperatureC": -108,
+    "ageYears": null,
+    "coreTemperatureC": null,
+    "description": "Júpiter es el planeta más grande del sistema solar. Está compuesto principalmente por hidrógeno y helio, y su atmósfera presenta bandas de nubes, fuertes vientos y enormes tormentas.",
+    "curiosities": [
+      "La Gran Mancha Roja es una tormenta gigantesca que se observa de manera documentada desde hace al menos 150 años.",
+      "Completa una rotación en menos de 10 horas, la más rápida entre los ocho planetas.",
+      "También posee anillos, aunque son mucho más tenues que los de Saturno."
+    ],
+    "notes": "Sin superficie sólida convencional: temperatura y gravedad media al nivel atmosférico de 1 bar. Rotación sideral de referencia del Sistema III (campo magnético); la atmósfera rota a distintas velocidades. No se asigna un día solar superficial único.",
+    "sources": [
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+      "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+      "https://science.nasa.gov/missions/hubble/nasas-hubble-watches-jupiters-great-red-spot-behave-like-a-stress-ball/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html"
+    ]
+  },
+  {
+    "id": "saturn",
+    "name": "Saturno",
+    "classification": "Gigante gaseoso",
+    "diameterKm": 116464,
+    "distanceFromSunKm": 1432041000,
+    "gravityMs2": 11.19,
+    "rotationHours": 10.5606,
+    "solarDayHours": null,
+    "orbitalPeriodDays": 10755.699,
+    "temperatureC": -139,
+    "ageYears": null,
+    "coreTemperatureC": null,
+    "description": "Saturno es el segundo planeta más grande del sistema solar. Está compuesto principalmente por hidrógeno y helio, y se distingue por su espectacular sistema de anillos formado por hielo y material rocoso.",
+    "curiosities": [
+      "Su densidad media es menor que la del agua líquida.",
+      "En su polo norte existe una enorme corriente atmosférica con forma de hexágono.",
+      "Los fragmentos de sus anillos varían desde diminutas partículas hasta bloques de varios metros."
+    ],
+    "notes": "Sin superficie sólida convencional: temperatura y gravedad media al nivel de 1 bar. Rotación interna estimada mediante ondas en los anillos observadas por Cassini: 10 h 33 min 38 s. No se asigna un día solar superficial único.",
+    "sources": [
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+      "https://science.nasa.gov/saturn/facts/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+      "https://science.nasa.gov/solar-system/planets/saturn/scientists-finally-know-what-time-it-is-on-saturn/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html"
+    ]
+  },
+  {
+    "id": "uranus",
+    "name": "Urano",
+    "classification": "Gigante helado",
+    "diameterKm": 50724,
+    "distanceFromSunKm": 2867043000,
+    "gravityMs2": 9.01,
+    "rotationHours": 17.2478,
+    "solarDayHours": null,
+    "orbitalPeriodDays": 30685.4,
+    "temperatureC": -197,
+    "ageYears": null,
+    "coreTemperatureC": null,
+    "description": "Urano es un gigante helado con un interior rico en agua, amoníaco y metano. El metano de su atmósfera contribuye a su color azul verdoso. Su eje de rotación está fuertemente inclinado.",
+    "curiosities": [
+      "El eje de rotación está inclinado cerca de 98 grados, por lo que parece girar de costado.",
+      "Su eje magnético está inclinado cerca de 60 grados respecto de su eje de rotación.",
+      "Fue el primer planeta descubierto con ayuda de un telescopio, en 1781."
+    ],
+    "notes": "Sin superficie sólida convencional: temperatura y gravedad media al nivel de 1 bar. Rotación retrógrada de referencia determinada mediante auroras observadas por Hubble (2025): 17 h 14 min 52 s; se expresa como duración positiva. Sin día solar superficial único.",
+    "sources": [
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+      "https://science.nasa.gov/Uranus/facts/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+      "https://science.nasa.gov/missions/hubble/hubble-helps-determine-uranus-rotation-rate-with-unprecedented-precision/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html"
+    ]
+  },
+  {
+    "id": "neptune",
+    "name": "Neptuno",
+    "classification": "Gigante helado",
+    "diameterKm": 49244,
+    "distanceFromSunKm": 4514953000,
+    "gravityMs2": 11.27,
+    "rotationHours": 16.11,
+    "solarDayHours": null,
+    "orbitalPeriodDays": 60189.018,
+    "temperatureC": -201,
+    "ageYears": null,
+    "coreTemperatureC": null,
+    "description": "Neptuno es el planeta más alejado del Sol. Es un gigante helado con un interior rico en agua, amoníaco y metano, y una atmósfera fría donde se forman tormentas y vientos muy intensos.",
+    "curiosities": [
+      "Sus vientos pueden alcanzar aproximadamente 2.000 km/h, entre los más rápidos del sistema solar.",
+      "Su existencia fue predicha mediante cálculos matemáticos antes de su identificación telescópica en 1846.",
+      "Completó en 2011 su primera órbita alrededor del Sol desde su descubrimiento."
+    ],
+    "notes": "Sin superficie sólida convencional: temperatura y gravedad media al nivel de 1 bar. Rotación sideral de referencia basada en mediciones del campo magnético de Voyager 2. La atmósfera rota a distintas velocidades; no se asigna un día solar superficial único.",
+    "sources": [
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+      "https://science.nasa.gov/neptune/neptune-facts/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html"
+    ]
+  },
+  {
+    "id": "pluto",
+    "name": "Plutón",
+    "classification": "Planeta enano",
+    "diameterKm": 2376,
+    "distanceFromSunKm": 5869656000,
+    "gravityMs2": 0.62,
+    "rotationHours": 153.2928,
+    "solarDayHours": 153.282,
+    "orbitalPeriodDays": 90560,
+    "temperatureC": -225,
+    "ageYears": null,
+    "coreTemperatureC": null,
+    "description": "Plutón es un planeta enano del cinturón de Kuiper. Su superficie extremadamente fría contiene hielos de nitrógeno, metano y agua, y presenta montañas y extensas llanuras heladas.",
+    "curiosities": [
+      "Posee una extensa región brillante con forma de corazón, conocida como Tombaugh Regio.",
+      "Es más pequeño que la Luna terrestre.",
+      "Entre 1979 y 1999 estuvo más cerca del Sol que Neptuno debido a su órbita elíptica."
+    ],
+    "notes": "Rotación retrógrada, expresada como duración positiva. La distancia es el semieje mayor aproximado de su órbita, no una distancia constante. La temperatura es el valor medio de referencia de la tabla comparativa de NASA; varía según región y condiciones.",
+    "sources": [
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html",
+      "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+      "https://science.nasa.gov/image-article/apod-2024-january-28-pluto-in-true-color/",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html"
+    ]
+  }
+]
