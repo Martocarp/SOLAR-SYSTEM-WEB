@@ -9,6 +9,11 @@ const spriteError = document.querySelector('#sprite-error');
 const facts = document.querySelector('#detail-facts');
 const references = document.querySelector('#detail-references');
 const sources = document.querySelector('#detail-sources');
+const mapScroll = document.querySelector('.map-scroll');
+const detailControls = detail.querySelectorAll('.detail-info, .detail-time, #back');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const zoomDuration = 780;
+const detailFadeDuration = 130;
 
 const bodyIds = ['sun', 'mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
 const solarDayIds = new Set(['mercury', 'venus', 'earth', 'mars', 'pluto']);
@@ -28,6 +33,9 @@ const bodiesById = new Map();
 let selectedButton;
 let selectedBody;
 let curiosityIndex = 0;
+let view = 'overview';
+let savedScroll;
+let savedFloatTime;
 
 const isText = (value) => typeof value === 'string' && value.trim().length > 0;
 
@@ -69,8 +77,7 @@ function renderCuriosity() {
     `${curiosityIndex + 1}/${selectedBody.curiosities.length}`;
 }
 
-function showDetail(body, button) {
-  selectedButton = button;
+function populateDetail(body) {
   selectedBody = body;
   curiosityIndex = 0;
 
@@ -115,10 +122,116 @@ function showDetail(body, button) {
   }
 
   renderCuriosity();
+}
+
+function animateSprite(source, from, to) {
+  const sprite = source.cloneNode();
+  sprite.removeAttribute('id');
+  sprite.className = 'zoom-sprite';
+  sprite.setAttribute('aria-hidden', 'true');
+  Object.assign(sprite.style, {
+    left: `${from.left}px`,
+    top: `${from.top}px`,
+    width: `${from.width}px`,
+  });
+  document.body.append(sprite);
+
+  return sprite.animate([
+    { transform: 'translate(0, 0) scale(1)' },
+    { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width})` },
+  ], { duration: zoomDuration, easing: 'steps(6, end)', fill: 'forwards' });
+}
+
+function fade(element, from, to, duration) {
+  return element.animate([{ opacity: from }, { opacity: to }], { duration, fill: 'forwards' });
+}
+
+function finishDetail() {
   overview.hidden = true;
   detail.hidden = false;
-  detailName.focus();
+  detail.inert = false;
+  view = 'detail';
   window.scrollTo(0, 0);
+  detailName.focus({ preventScroll: true });
+}
+
+async function showDetail(body, button) {
+  view = 'entering';
+  selectedButton = button;
+  savedScroll = { map: mapScroll.scrollLeft, page: window.scrollY };
+  savedFloatTime = undefined;
+  populateDetail(body);
+  const source = button.querySelector('img');
+  if (reducedMotion.matches || !source.naturalWidth) {
+    finishDetail();
+    return;
+  }
+
+  const art = source.closest('.body-art');
+  art.classList.add('is-paused');
+  savedFloatTime = art.getAnimations()[0]?.currentTime;
+  const from = source.getBoundingClientRect();
+
+  // Measure the detail in its final layout before the browser paints.
+  overview.hidden = true;
+  detail.hidden = false;
+  window.scrollTo(0, 0);
+  const to = detailSprite.getBoundingClientRect();
+  detail.hidden = true;
+  overview.hidden = false;
+  mapScroll.scrollLeft = savedScroll.map;
+  window.scrollTo(0, savedScroll.page);
+  overview.inert = true;
+
+  art.classList.add('is-zooming');
+  const zoom = animateSprite(source, from, to);
+  const mapFade = fade(overview, 1, 0, zoomDuration);
+  await zoom.finished;
+  finishDetail();
+  overview.inert = false;
+  zoom.effect.target.remove();
+  mapFade.cancel();
+  art.classList.remove('is-zooming');
+}
+
+function restoreOverview() {
+  detail.hidden = true;
+  overview.hidden = false;
+  mapScroll.scrollLeft = savedScroll.map;
+  window.scrollTo(0, savedScroll.page);
+}
+
+async function returnToOverview() {
+  if (view !== 'detail') return;
+  view = 'returning';
+  detail.inert = true;
+  const art = selectedButton.querySelector('.body-art');
+  const target = art.querySelector('img');
+
+  if (!reducedMotion.matches && detailSprite.naturalWidth && target.naturalWidth) {
+    const controlsFade = [...detailControls].map((item) => fade(item, 1, 0, detailFadeDuration));
+    await Promise.all(controlsFade.map((animation) => animation.finished));
+    const from = detailSprite.getBoundingClientRect();
+    overview.inert = true;
+    art.classList.add('is-zooming');
+    restoreOverview();
+    const flotation = art.getAnimations()[0];
+    if (flotation && savedFloatTime != null) flotation.currentTime = savedFloatTime;
+    const zoom = animateSprite(target, from, target.getBoundingClientRect());
+    const mapFade = fade(overview, 0, 1, zoomDuration);
+    controlsFade.forEach((animation) => animation.cancel());
+    await zoom.finished;
+    zoom.effect.target.remove();
+    mapFade.cancel();
+    art.classList.remove('is-zooming');
+  } else {
+    restoreOverview();
+  }
+
+  art.classList.remove('is-paused');
+  overview.inert = false;
+  view = 'overview';
+  selectedButton.focus({ preventScroll: true });
 }
 
 detailSprite.addEventListener('error', () => {
@@ -128,7 +241,7 @@ detailSprite.addEventListener('error', () => {
 
 bodyList.addEventListener('click', (event) => {
   const button = event.target.closest('.celestial-body');
-  if (!button) return;
+  if (!button || view !== 'overview') return;
   const { body: id } = button.closest('.body-position').dataset;
   showDetail(bodiesById.get(id), button);
 });
@@ -139,13 +252,10 @@ bodyList.addEventListener('focusin', (event) => {
   }
 });
 
-document.querySelector('#back').addEventListener('click', () => {
-  detail.hidden = true;
-  overview.hidden = false;
-  selectedButton.focus();
-});
+document.querySelector('#back').addEventListener('click', returnToOverview);
 
 document.querySelector('#next-curiosity').addEventListener('click', () => {
+  if (view !== 'detail') return;
   curiosityIndex = (curiosityIndex + 1) % selectedBody.curiosities.length;
   renderCuriosity();
 });
@@ -195,9 +305,14 @@ async function renderSolarSystem() {
     const item = bodyTemplate.content.cloneNode(true);
     const button = item.querySelector('button');
     const image = item.querySelector('img');
+    const art = item.querySelector('.body-art');
     const placeholder = item.querySelector('.sprite-placeholder');
 
     item.firstElementChild.dataset.body = id;
+    const index = bodyIds.indexOf(id);
+    art.style.setProperty('--float-period', `${7 + (index * 7 % 6) * 0.8}s`);
+    art.style.setProperty('--float-delay', `${-index * 0.73}s`);
+    art.style.setProperty('--float-rise', `${-3 - index % 4}px`);
     button.setAttribute('aria-label', body.name);
     item.querySelector('.body-name').textContent = body.name;
     image.addEventListener('error', () => {
@@ -214,3 +329,50 @@ async function renderSolarSystem() {
 }
 
 renderSolarSystem();
+
+const stars = document.querySelector('.twinkling-stars');
+const meteor = document.querySelector('.shooting-star');
+let meteorTimer;
+
+function randomBetween(min, max) {
+  return min + Math.random() * (max - min);
+}
+
+for (let i = 0; i < 26; i++) {
+  const star = document.createElement('span');
+  star.className = 'twinkling-star';
+  star.style.left = `${randomBetween(1, 98)}%`;
+  star.style.top = `${randomBetween(1, 98)}%`;
+  star.style.setProperty('--star-size', i % 4 === 0 ? '3px' : '2px');
+  star.style.setProperty('--star-color', i % 3 === 0 ? '#c8b8f3' : '#f4f2ff');
+  star.style.setProperty('--star-period', `${randomBetween(5, 11)}s`);
+  star.style.setProperty('--star-delay', `${-randomBetween(0, 11)}s`);
+  star.style.setProperty('--star-brightness', randomBetween(0.32, 0.75));
+  stars.append(star);
+}
+
+function scheduleMeteor() {
+  clearTimeout(meteorTimer);
+  if (document.hidden || reducedMotion.matches) {
+    meteor.classList.remove('is-crossing');
+    return;
+  }
+
+  meteorTimer = setTimeout(() => {
+    const eastward = Math.random() > 0.5;
+    const x = randomBetween(95, 165) * (eastward ? 1 : -1);
+    const y = randomBetween(42, 95);
+    meteor.style.left = `${randomBetween(18, 78)}%`;
+    meteor.style.top = `${randomBetween(6, 69)}%`;
+    meteor.style.setProperty('--star-x', `${x}px`);
+    meteor.style.setProperty('--star-y', `${y}px`);
+    meteor.style.setProperty('--star-angle', `${Math.atan2(y, x)}rad`);
+    meteor.classList.add('is-crossing');
+    scheduleMeteor();
+  }, randomBetween(8000, 15000));
+}
+
+meteor.addEventListener('animationend', () => meteor.classList.remove('is-crossing'));
+document.addEventListener('visibilitychange', scheduleMeteor);
+reducedMotion.addEventListener('change', scheduleMeteor);
+scheduleMeteor();

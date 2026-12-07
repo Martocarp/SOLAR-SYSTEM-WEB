@@ -60,6 +60,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
+  inline-size: 100vw;
   z-index: -1;
   pointer-events: none;
   background:
@@ -70,6 +71,48 @@ body::before {
 .masthead {
   padding: clamp(16px, 3vh, 24px) var(--gutter);
   text-shadow: 0 2px 4px var(--space);
+}
+
+.space-effects {
+  position: fixed;
+  inset: 0;
+  inline-size: 100vw;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.twinkling-star {
+  position: absolute;
+  inline-size: var(--star-size);
+  aspect-ratio: 1;
+  background: var(--star-color);
+  opacity: 0;
+  animation: twinkle var(--star-period) ease-in-out var(--star-delay) infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: var(--star-brightness); }
+}
+
+.shooting-star {
+  position: absolute;
+  inline-size: 34px;
+  block-size: 3px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #b4a2ed 80%, #f4f2ff);
+  clip-path: polygon(0 33%, 89% 33%, 89% 0, 100% 0, 100% 100%, 89% 100%, 89% 67%, 0 67%);
+}
+
+.shooting-star.is-crossing {
+  animation: shooting-star 1050ms linear both;
+}
+
+@keyframes shooting-star {
+  0% { opacity: 0; transform: translateX(0) rotate(var(--star-angle)); }
+  20% { opacity: 0.75; }
+  100% { opacity: 0; transform: translate(var(--star-x), var(--star-y)) rotate(var(--star-angle)); }
 }
 
 .brand {
@@ -218,6 +261,48 @@ body::before {
   inline-size: var(--size);
   block-size: auto;
   image-rendering: pixelated;
+}
+
+.body-art {
+  position: relative;
+  display: grid;
+  inline-size: 100%;
+  block-size: 100%;
+  place-items: center;
+  pointer-events: none;
+  animation: float-body var(--float-period) ease-in-out var(--float-delay) infinite;
+}
+
+@keyframes float-body {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(var(--float-rise)); }
+}
+
+.body-art.is-paused {
+  animation-play-state: paused;
+}
+
+.zoom-sprite {
+  position: fixed;
+  z-index: 2;
+  block-size: auto;
+  pointer-events: none;
+  transform-origin: top left;
+  image-rendering: pixelated;
+}
+
+.is-zooming {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body-art {
+    animation: none;
+  }
+
+  .space-effects {
+    display: none;
+  }
 }
 
 .body-ring,

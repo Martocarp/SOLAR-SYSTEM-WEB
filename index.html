@@ -4,10 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PSBits</title>
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48" />
     <script src="main.js" defer></script>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <div class="space-effects" aria-hidden="true">
+      <div class="twinkling-stars"></div>
+      <span class="shooting-star"></span>
+    </div>
     <header class="masthead">
       <div class="brand">
         <span class="brand-name">PS<span>Bits</span></span>
@@ -88,17 +93,19 @@
     <template id="body-template">
       <li class="body-position">
         <button class="celestial-body" type="button">
-          <img alt="" width="1254" height="1254" />
-          <span class="sprite-placeholder" aria-hidden="true" hidden>?</span>
-          <svg
-            class="body-ring"
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <use href="#pixel-ring" />
-          </svg>
-          <span class="body-name"></span>
+          <span class="body-art">
+            <img alt="" width="1254" height="1254" />
+            <span class="sprite-placeholder" aria-hidden="true" hidden>?</span>
+            <svg
+              class="body-ring"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <use href="#pixel-ring" />
+            </svg>
+            <span class="body-name"></span>
+          </span>
         </button>
       </li>
     </template>
