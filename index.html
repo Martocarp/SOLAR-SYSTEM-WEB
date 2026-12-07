@@ -1,11 +1,53 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PSBits</title>
-    <script src="main.js"></script>
+    <script src="main.js" defer></script>
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body></body>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-name">PS<span>Bits</span></span>
+        <span class="brand-expansion" lang="en">Planet System Bits</span>
+      </div>
+    </header>
+
+    <main class="overview">
+      <h1>Sistema solar</h1>
+
+      <div class="map-scroll" aria-describedby="map-help">
+        <div class="map">
+          <svg class="orbits" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <path id="pixel-ring" d="M32 2H68V8H80V16H88V26H94V38H98V62H94V74H88V84H80V92H68V98H32V92H20V84H12V74H6V62H2V38H6V26H12V16H20V8H32Z" vector-effect="non-scaling-stroke" />
+            </defs>
+            <path d="M190 0Q332 175 234 500 M283 0Q426 210 343 500 M390 0Q513 225 443 500 M494 0Q613 235 545 500 M611 0Q708 225 650 500 M727 0Q813 225 749 500 M839 0Q900 220 860 500 M944 0Q1003 220 964 500 M1051 0Q1091 230 1073 500" vector-effect="non-scaling-stroke" />
+          </svg>
+          <ol class="bodies" aria-label="Cuerpos del sistema solar"></ol>
+          <p class="map-error" hidden role="alert"></p>
+        </div>
+      </div>
+
+      <p id="map-help">
+        <span class="scroll-help">Deslizá el mapa para recorrerlo.</span>
+        <span class="identify-help">Pasá el cursor o usá Tab para identificar cada cuerpo.</span>
+      </p>
+      <noscript>Activá JavaScript para ver el mapa del sistema solar.</noscript>
+    </main>
+
+    <template id="body-template">
+      <li class="body-position">
+        <button class="celestial-body" type="button">
+          <img alt="" width="1254" height="1254" />
+          <svg class="body-ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <use href="#pixel-ring" />
+          </svg>
+          <span class="body-name"></span>
+        </button>
+      </li>
+    </template>
+  </body>
 </html>
